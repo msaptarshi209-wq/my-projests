@@ -1,0 +1,108 @@
+# my-projests# Python Mini Projects
+
+Three beginner-level, console-based Python projects built around dictionaries, loops, and user input.
+
+| File | Project | Status |
+|------|---------|--------|
+| `project1.py` | Unknown (incomplete) | Not runnable |
+| `project2.py` | Library Book Management | Works (with caveats) |
+| `project3.py` | Bank Account Management | Works (with caveats) |
+
+> **Note:** All three files are Jupyter Notebook (`.ipynb`) content saved with a `.py` extension. To run them as notebooks, rename them to `.ipynb` and open in Jupyter. To run as plain Python scripts, copy the code out of the `"source"` section into a real `.py` file.
+
+**Requirements:** Python 3.x (no external libraries needed).
+
+---
+
+## Project 1
+
+The saved file contains only the text `c` and a `KeyboardInterrupt` traceback from a cell that began with `a = int(input('sl no. required'))`, followed by `data = {}`, `All = {}` and a `for` loop. The rest of the code was not saved, so this project cannot be run or documented fully.
+
+**To fix:** re-add the full code and update this section.
+
+---
+
+## Project 2: Library Book Management
+
+A simple system to add books, issue them, return them, and search by name.
+
+### Features
+- Add a number of books with a serial number, name, and status (`Issued` / `Returned`)
+- Issue books by name
+- Return books by name
+- Display the list of books after each step
+- Search for a book by name
+
+### How to use
+1. Enter the number of books to add.
+2. For each book, enter the **serial number**, **name**, and **status**.
+3. Enter how many books to issue, then type each book name.
+4. Enter how many books to return, then type each book name.
+5. The "Books available" list is printed.
+6. Type a book name to search for it. It prints the record, or `not found`.
+
+### Sample session
+```
+no. of books to be added 2
+Sl no, 1 / Name of books qwe / book issued or not Issued
+Sl no, 2 / Name of books qas / book issued or not Returned
+
+1  qwe  Issued
+2  qas  Returned
+```
+
+### Data structure
+```python
+books = {"qwe": [1, "Issued"], "qas": [2, "Returned"]}   # name -> [serial no., status]
+```
+
+### Known issues
+- The variable `l` in the "Books available" loop is never defined, so it raises a `NameError` when run fresh (it only worked in the saved run because of leftover notebook state). It should use `c` (the book name).
+- "Books available" prints **all** books, not only those with status `Returned`.
+- Entering a book name that doesn't exist causes a `KeyError`.
+- The check `e <= a` only compares counts, not whether the book is already issued or returned.
+- Status is free text, so typos such as `issued` vs `Issued` are accepted.
+
+---
+
+## Project 3: Bank Account Management
+
+A simple system to create accounts, then withdraw or deposit money, check balances, and view transactions.
+
+### Features
+- Create multiple accounts with serial number, name, and first deposit
+- Choose **Withdraw** or **Deposit** (typed exactly as `Withdraw`; anything else is treated as deposit)
+- Make multiple transactions in one run
+- Print all balances
+- Check the balance of one account by name
+- Print the deposit transaction history
+
+### How to use
+1. Enter the number of accounts to create.
+2. For each, enter the **serial number**, **account name**, and **first deposit**.
+3. Type `Withdraw` or `Deposit`.
+4. Enter how many transactions, then the account name and amount for each.
+5. Balances are printed, then enter an account name to check its balance.
+
+### Data structure
+```python
+accounts = {"qwe": [1, 23], "qas": [2, 32]}   # name -> [serial no., balance]
+transactionhistory = {"qwe": [h, m]}          # name -> [..., amount]
+```
+
+### Known issues
+- The saved run stopped because `4` was entered as an account name, which doesn't exist. Account names must match exactly, and unknown names cause a `KeyError`.
+- Withdrawals don't check for sufficient balance, so balances can go negative.
+- `transactionhistory` is only filled on deposits, and it uses `h` (a leftover variable from the withdraw branch), which raises a `NameError` if you choose Deposit first.
+- The final balance check reuses the variable `f`, which only exists in the Withdraw branch, so it fails after a deposit.
+- The history printout uses `c` (the last account created) instead of the account name `l`.
+- Only the last transaction per account is kept in history.
+- Only one mode (Withdraw **or** Deposit) can be used per run.
+
+---
+
+## Suggested improvements (all projects)
+- Use descriptive variable names (`account_name`, `balance`) instead of single letters.
+- Wrap input in `try/except` to handle bad numbers and unknown names.
+- Use functions and a menu loop instead of one long script.
+- Store records as a list of transactions so full history is kept.
